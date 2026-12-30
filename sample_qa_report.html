@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>UE5 Asset Gatekeeper QA Report</title>
+<style>
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 24px; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header { border-bottom: 1px solid #334155; padding-bottom: 16px; margin-bottom: 24px; }
+  h1 { margin: 0 0 6px; font-size: 1.65rem; color: #f8fafc; }
+  .sub { color: #94a3b8; font-size: 0.92rem; margin: 0; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  h2 { margin: 0; font-size: 1.2rem; color: #f1f5f9; }
+  h3 { margin: 16px 0 8px; font-size: 0.95rem; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.04em; }
+  .hash { color: #94a3b8; font-size: 0.8rem; margin: 8px 0 0; word-break: break-all; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; color: #fff; font-weight: 700; font-size: 0.75rem; }
+  .badge.lg { padding: 4px 12px; font-size: 0.85rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 6px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #334155; vertical-align: top; }
+  th { color: #94a3b8; font-weight: 600; }
+  code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; color: #38bdf8; }
+  pre { background: #0f172a; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 0.8rem; color: #cbd5e1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>UE5 Asset Gatekeeper QA Report</h1>
+    <p class="sub">Schema v1.0.0 &bull; Deterministic Pure-Stdlib Asset Gate &bull; Checks Executed: 3</p>
+  </header>
+  <section class='card'><div class='card-head'><h2>audit-mesh &mdash; RevB_BIM_Mesh.obj</h2><span class='badge lg' style='background:#dc2626'>FAIL</span></div><p class='hash'>SHA-256 Audit Digest: <code>d6687feae8a488cf1ecf5f7b8cca27ff495fcf09375af2513b5d19b45f53ed7d</code></p><h3>Findings</h3><table><thead><tr><th>Severity</th><th>Code</th><th>Detail</th></tr></thead><tbody><tr><td><span class='badge' style='background:#dc2626'>FAIL</span></td><td><code>MESH-NON-MANIFOLD</code></td><td>1 non-manifold edge(s) shared by &gt;2 faces</td></tr><tr><td><span class='badge' style='background:#d97706'>WARN</span></td><td><code>MESH-OPEN-HOLES</code></td><td>5 open boundary edge(s) detected</td></tr><tr><td><span class='badge' style='background:#dc2626'>FAIL</span></td><td><code>MESH-DEGENERATE-TRI</code></td><td>1 degenerate/zero-area triangle(s)</td></tr><tr><td><span class='badge' style='background:#d97706'>WARN</span></td><td><code>MESH-ISOLATED-VERTS</code></td><td>2 unreferenced isolated vertex(es)</td></tr><tr><td><span class='badge' style='background:#dc2626'>FAIL</span></td><td><code>BIM-CLASH-DETECTED</code></td><td>2 spatial clash/clearance violation(s) vs RevA_BIM_Baseline.obj</td></tr></tbody></table><h3>Telemetry Metrics</h3><table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody><tr><td><code>vertex_count</code></td><td>22</td></tr><tr><td><code>triangle_count</code></td><td>25</td></tr><tr><td><code>group_count</code></td><td>3</td></tr><tr><td><code>non_manifold_edge_count</code></td><td>1</td></tr><tr><td><code>boundary_edge_count</code></td><td>5</td></tr><tr><td><code>degenerate_triangle_count</code></td><td>1</td></tr><tr><td><code>isolated_vertex_count</code></td><td>2</td></tr><tr><td><code>lod_budget</code></td><td>65000</td></tr><tr><td><code>lod_utilization_pct</code></td><td>0.04</td></tr><tr><td><code>aabb</code></td><td>{&quot;min&quot;: [-9.9, -9.9, -9.9], &quot;max&quot;: [9.9, 9.9, 9.9], &quot;centroid&quot;: [0.0, 0.0, 0.0], &quot;volume&quot;: 7762.392}</td></tr></tbody></table><h3>BIM Revision Clash Diff</h3><pre>{
+  &quot;reference_name&quot;: &quot;RevA_BIM_Baseline.obj&quot;,
+  &quot;clearance_threshold_m&quot;: 0.05,
+  &quot;global_volume_delta_pct&quot;: 114898.4,
+  &quot;group_displacements&quot;: [
+    {
+      &quot;group&quot;: &quot;MEP_Duct_West&quot;,
+      &quot;centroid_shift_m&quot;: 0.39,
+      &quot;delta_xyz&quot;: [
+        -0.39,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  &quot;clashes&quot;: [
+    {
+      &quot;type&quot;: &quot;HARD_CLASH&quot;,
+      &quot;current_group&quot;: &quot;MEP_Duct_West&quot;,
+      &quot;reference_group&quot;: &quot;Struct_Column_A1&quot;,
+      &quot;overlap_volume_m3&quot;: 0.1008,
+      &quot;min_penetration_m&quot;: 0.28
+    },
+    {
+      &quot;type&quot;: &quot;CLEARANCE_BREACH&quot;,
+      &quot;current_group&quot;: &quot;Defect_Artifacts&quot;,
+      &quot;reference_group&quot;: &quot;Struct_Column_A1&quot;,
+      &quot;clearance_distance_m&quot;: 0.0,
+      &quot;required_clearance_m&quot;: 0.05
+    }
+  ],
+  &quot;clash_count&quot;: 2
+}</pre></section><section class='card'><div class='card-head'><h2>audit-rig &mdash; Hero_CyberScout_AccuRig_v04</h2><span class='badge lg' style='background:#dc2626'>FAIL</span></div><p class='hash'>SHA-256 Audit Digest: <code>7ef7356e3811b9257dca39ef1c091a0ba3d5ff32d34c2f46c3a07fc974f05a3f</code></p><h3>Findings</h3><table><thead><tr><th>Severity</th><th>Code</th><th>Detail</th></tr></thead><tbody><tr><td><span class='badge' style='background:#dc2626'>FAIL</span></td><td><code>RIG-ZERO-WEIGHT</code></td><td>1 unskinned zero-weight vertex(es)</td></tr><tr><td><span class='badge' style='background:#dc2626'>FAIL</span></td><td><code>RIG-UNNORMALIZED-WEIGHT</code></td><td>1 vertex(es) with weight sum != 1.0</td></tr><tr><td><span class='badge' style='background:#d97706'>WARN</span></td><td><code>RIG-EXCESS-INFLUENCES</code></td><td>1 vertex(es) exceed 4 bone influences</td></tr><tr><td><span class='badge' style='background:#dc2626'>FAIL</span></td><td><code>FACE-MISSING-BLENDSHAPES</code></td><td>Missing 2 core ARKit/SGX blendshape(s): cheekPuff, noseSneerLeft</td></tr><tr><td><span class='badge' style='background:#dc2626'>FAIL</span></td><td><code>FACE-FRAME-OOB</code></td><td>2 blendshape frame mapping(s) outside [0, 52]</td></tr><tr><td><span class='badge' style='background:#d97706'>WARN</span></td><td><code>FACE-FRAME-COLLISION</code></td><td>1 frame index collision(s) in ExpressionFrameMap</td></tr></tbody></table><h3>Telemetry Metrics</h3><table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody><tr><td><code>vertex_sample_count</code></td><td>4</td></tr><tr><td><code>zero_weight_count</code></td><td>1</td></tr><tr><td><code>unnormalized_count</code></td><td>1</td></tr><tr><td><code>excess_influence_count</code></td><td>1</td></tr><tr><td><code>blendshape_target_count</code></td><td>10</td></tr><tr><td><code>missing_core_blendshapes</code></td><td>[&quot;cheekPuff&quot;, &quot;noseSneerLeft&quot;]</td></tr><tr><td><code>out_of_range_frame_count</code></td><td>2</td></tr><tr><td><code>duplicate_frame_collisions</code></td><td>{&quot;4&quot;: [&quot;mouthFunnel&quot;, &quot;mouthPucker&quot;]}</td></tr></tbody></table></section><section class='card'><div class='card-head'><h2>bench-density &mdash; UE5_Asymmetric_1000RTS_16FPS</h2><span class='badge lg' style='background:#16a34a'>PASS</span></div><p class='hash'>SHA-256 Audit Digest: <code>aea73088636dff24d6bab9d89caeb19447cb886ede4e1eb8d4743dbf49ae75a3</code></p><h3>Findings</h3><table><thead><tr><th>Severity</th><th>Code</th><th>Detail</th></tr></thead><tbody><tr><td><span class='badge' style='background:#16a34a'>PASS</span></td><td><code>DENSITY-BUDGET-PASS</code></td><td>Spatial hash achieved 27.24x speedup (4.95 ms vs 134.99 ms) with 100% pair parity</td></tr></tbody></table><h3>Telemetry Metrics</h3><table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody><tr><td><code>rts_entities</code></td><td>1000</td></tr><tr><td><code>fps_pawns</code></td><td>16</td></tr><tr><td><code>total_entities</code></td><td>1016</td></tr><tr><td><code>ticks</code></td><td>3</td></tr><tr><td><code>query_radius_m</code></td><td>12.0</td></tr><tr><td><code>cell_size_m</code></td><td>12.0</td></tr><tr><td><code>last_tick_neighbor_pairs</code></td><td>1436</td></tr><tr><td><code>exact_pair_parity</code></td><td>True</td></tr><tr><td><code>avg_naive_ms</code></td><td>134.99</td></tr><tr><td><code>avg_spatial_hash_ms</code></td><td>4.955</td></tr><tr><td><code>speedup_x</code></td><td>27.24</td></tr><tr><td><code>pair_checks_avoided_pct</code></td><td>99.21</td></tr><tr><td><code>tick_budget_ms</code></td><td>16.67</td></tr><tr><td><code>within_tick_budget</code></td><td>True</td></tr></tbody></table></section>
+</div>
+</body>
+</html>

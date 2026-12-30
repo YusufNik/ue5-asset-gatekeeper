@@ -1,0 +1,227 @@
+{
+  "schema_version": "1.0.0",
+  "reports": [
+    {
+      "check": "audit-mesh",
+      "asset": "RevB_BIM_Mesh.obj",
+      "verdict": "FAIL",
+      "metrics": {
+        "vertex_count": 22,
+        "triangle_count": 25,
+        "group_count": 3,
+        "non_manifold_edge_count": 1,
+        "boundary_edge_count": 5,
+        "degenerate_triangle_count": 1,
+        "isolated_vertex_count": 2,
+        "lod_budget": 65000,
+        "lod_utilization_pct": 0.04,
+        "aabb": {
+          "min": [
+            -9.9,
+            -9.9,
+            -9.9
+          ],
+          "max": [
+            9.9,
+            9.9,
+            9.9
+          ],
+          "centroid": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "volume": 7762.392
+        }
+      },
+      "bim_revision_diff": {
+        "reference_name": "RevA_BIM_Baseline.obj",
+        "clearance_threshold_m": 0.05,
+        "global_volume_delta_pct": 114898.4,
+        "group_displacements": [
+          {
+            "group": "MEP_Duct_West",
+            "centroid_shift_m": 0.39,
+            "delta_xyz": [
+              -0.39,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "clashes": [
+          {
+            "type": "HARD_CLASH",
+            "current_group": "MEP_Duct_West",
+            "reference_group": "Struct_Column_A1",
+            "overlap_volume_m3": 0.1008,
+            "min_penetration_m": 0.28
+          },
+          {
+            "type": "CLEARANCE_BREACH",
+            "current_group": "Defect_Artifacts",
+            "reference_group": "Struct_Column_A1",
+            "clearance_distance_m": 0.0,
+            "required_clearance_m": 0.05
+          }
+        ],
+        "clash_count": 2
+      },
+      "findings": [
+        {
+          "code": "MESH-NON-MANIFOLD",
+          "severity": "FAIL",
+          "message": "1 non-manifold edge(s) shared by >2 faces",
+          "metric": 1
+        },
+        {
+          "code": "MESH-OPEN-HOLES",
+          "severity": "WARN",
+          "message": "5 open boundary edge(s) detected",
+          "metric": 5
+        },
+        {
+          "code": "MESH-DEGENERATE-TRI",
+          "severity": "FAIL",
+          "message": "1 degenerate/zero-area triangle(s)",
+          "metric": 1
+        },
+        {
+          "code": "MESH-ISOLATED-VERTS",
+          "severity": "WARN",
+          "message": "2 unreferenced isolated vertex(es)",
+          "metric": 2
+        },
+        {
+          "code": "BIM-CLASH-DETECTED",
+          "severity": "FAIL",
+          "message": "2 spatial clash/clearance violation(s) vs RevA_BIM_Baseline.obj",
+          "metric": 2
+        }
+      ],
+      "audit_sha256": "d6687feae8a488cf1ecf5f7b8cca27ff495fcf09375af2513b5d19b45f53ed7d"
+    },
+    {
+      "check": "audit-rig",
+      "asset": "Hero_CyberScout_AccuRig_v04",
+      "verdict": "FAIL",
+      "metrics": {
+        "vertex_sample_count": 4,
+        "zero_weight_count": 1,
+        "unnormalized_count": 1,
+        "excess_influence_count": 1,
+        "blendshape_target_count": 10,
+        "missing_core_blendshapes": [
+          "cheekPuff",
+          "noseSneerLeft"
+        ],
+        "out_of_range_frame_count": 2,
+        "duplicate_frame_collisions": {
+          "4": [
+            "mouthFunnel",
+            "mouthPucker"
+          ]
+        }
+      },
+      "findings": [
+        {
+          "code": "RIG-ZERO-WEIGHT",
+          "severity": "FAIL",
+          "message": "1 unskinned zero-weight vertex(es)",
+          "metric": [
+            1
+          ]
+        },
+        {
+          "code": "RIG-UNNORMALIZED-WEIGHT",
+          "severity": "FAIL",
+          "message": "1 vertex(es) with weight sum != 1.0",
+          "metric": [
+            {
+              "id": 2,
+              "weight_sum": 0.84
+            }
+          ]
+        },
+        {
+          "code": "RIG-EXCESS-INFLUENCES",
+          "severity": "WARN",
+          "message": "1 vertex(es) exceed 4 bone influences",
+          "metric": [
+            {
+              "id": 3,
+              "influences": 5,
+              "limit": 4
+            }
+          ]
+        },
+        {
+          "code": "FACE-MISSING-BLENDSHAPES",
+          "severity": "FAIL",
+          "message": "Missing 2 core ARKit/SGX blendshape(s): cheekPuff, noseSneerLeft",
+          "metric": [
+            "cheekPuff",
+            "noseSneerLeft"
+          ]
+        },
+        {
+          "code": "FACE-FRAME-OOB",
+          "severity": "FAIL",
+          "message": "2 blendshape frame mapping(s) outside [0, 52]",
+          "metric": [
+            {
+              "target": "browDownLeft",
+              "frame": 74
+            },
+            {
+              "target": "browDownRight",
+              "frame": -1
+            }
+          ]
+        },
+        {
+          "code": "FACE-FRAME-COLLISION",
+          "severity": "WARN",
+          "message": "1 frame index collision(s) in ExpressionFrameMap",
+          "metric": {
+            "4": [
+              "mouthFunnel",
+              "mouthPucker"
+            ]
+          }
+        }
+      ],
+      "audit_sha256": "7ef7356e3811b9257dca39ef1c091a0ba3d5ff32d34c2f46c3a07fc974f05a3f"
+    },
+    {
+      "check": "bench-density",
+      "asset": "UE5_Asymmetric_1000RTS_16FPS",
+      "verdict": "PASS",
+      "metrics": {
+        "rts_entities": 1000,
+        "fps_pawns": 16,
+        "total_entities": 1016,
+        "ticks": 3,
+        "query_radius_m": 12.0,
+        "cell_size_m": 12.0,
+        "last_tick_neighbor_pairs": 1436,
+        "exact_pair_parity": true,
+        "avg_naive_ms": 134.99,
+        "avg_spatial_hash_ms": 4.955,
+        "speedup_x": 27.24,
+        "pair_checks_avoided_pct": 99.21,
+        "tick_budget_ms": 16.67,
+        "within_tick_budget": true
+      },
+      "findings": [
+        {
+          "code": "DENSITY-BUDGET-PASS",
+          "severity": "PASS",
+          "message": "Spatial hash achieved 27.24x speedup (4.95 ms vs 134.99 ms) with 100% pair parity",
+          "metric": 27.24
+        }
+      ],
+      "audit_sha256": "aea73088636dff24d6bab9d89caeb19447cb886ede4e1eb8d4743dbf49ae75a3"
+    }
+  ]
+}
